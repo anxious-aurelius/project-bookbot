@@ -1,3 +1,4 @@
+import sys
 from stats import get_num_words, get_character_count, sort_stats
 
 def get_book_text(file_path: str):
@@ -5,9 +6,13 @@ def get_book_text(file_path: str):
         return file.read()
 
 def main():
-    file_path = './books/frankenstein.txt'
+    
+    if len(sys.argv) != 2:
+        print('Usage: python3 main.py <path_to_book>')
+        exit(1)
+
+    file_path = sys.argv[1]
     file_content = get_book_text(file_path)
-    print(get_num_words(file_content))
 
     print('============ BOOKBOT ============')
     print('Analyzing book found at books/frankenstein.txt...')
