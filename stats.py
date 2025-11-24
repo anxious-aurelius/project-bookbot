@@ -1,0 +1,12 @@
+def get_num_words(content: str):
+    content_list = content.split(sep=' ')
+    return len(content_list)
+
+def get_character_count(content: str):
+    char_stats = {}
+    for c in content:
+        char_stats[c.lower()] = char_stats.get(c.lower(),0) + 1
+
+    return char_stats
+
+
